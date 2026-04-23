@@ -1,0 +1,6 @@
+services:
+  trainer:
+    build: .
+    container_name: mems_trainer
+    volumes:
+      - ./models:/app/models
