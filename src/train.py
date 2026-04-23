@@ -80,8 +80,11 @@ def train():
     #torch.save(model.state_dict(), "mems_cnn.pth")
     #print("Model saved to mems_cnn.pth") 
 
-    torch.save(model.state_dict(), "/app/models/mems_cnn.pth")
-    print("Model saved to /app/models/mems_cnn.pth")
+    import os
+    save_path = "/app/models/mems_cnn.pth" if os.path.exists("/app/models") else "mems_cnn.pth"
+    os.makedirs(os.path.dirname(save_path), exist_ok=True) if os.path.dirname(save_path) else None
+    torch.save(model.state_dict(), save_path)
+    print(f"Model saved to {save_path}")
 
 if __name__ == "__main__":
     train()
